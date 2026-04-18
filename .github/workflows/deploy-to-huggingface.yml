@@ -1,0 +1,33 @@
+name: Deploy to Hugging Face Spaces
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Push to Hugging Face Spaces
+      env:
+        HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      run: |
+        git config --global user.email "github-actions[bot]@users.noreply.github.com"
+        git config --global user.name "GitHub Actions Bot"
+        
+        # Add Hugging Face remote using token
+        git remote add hf https://oauth2:${HF_TOKEN}@huggingface.co/spaces/ashishsankhua/google-docs-gmail-mcp-server
+        
+        # Push to Hugging Face
+        git push hf ${{ github.ref_name }} --force
+        
+    - name: Verify Deployment
+      if: success()
+      run: |
+        echo "✅ Successfully deployed to Hugging Face Spaces"
+        echo "Visit: https://huggingface.co/spaces/ashishsankhua/google-docs-gmail-mcp-server"

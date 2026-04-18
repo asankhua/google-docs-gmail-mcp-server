@@ -25,15 +25,15 @@ def get_creds():
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
         else:
-            if os.environ.get("RENDER") or os.environ.get("HF_SPACE"):
+            if os.environ.get("RENDER"):
                 raise Exception("Missing GOOGLE_TOKEN_JSON env var or token is totally invalid.")
             
             # Local flow
             flow = InstalledAppFlow.from_client_secrets_file("credentials.json", SCOPES)
             creds = flow.run_local_server(port=0)
 
-        # Save the refreshed token locally if not on cloud
-        if not os.environ.get("RENDER") and not os.environ.get("HF_SPACE"):
+        # Save the refreshed token locally if not on Render
+        if not os.environ.get("RENDER"):
             with open("token.json", "w") as token:
                 token.write(creds.to_json())
                 

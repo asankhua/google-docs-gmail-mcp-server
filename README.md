@@ -1,3 +1,12 @@
+---
+title: Google Docs + Gmail MCP Server
+emoji: 🚀
+colorFrom: blue
+colorTo: green
+sdk: docker
+pinned: false
+---
+
 # 🚀 Google Docs + Gmail MCP Server
 
 A lightweight MCP-style server that integrates with Google Docs and Gmail.
